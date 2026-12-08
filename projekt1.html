@@ -760,13 +760,83 @@
     border-radius: 18px;
   }
 }
+
+    /* Projekt-Navigation */
+    .project-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-nav a {
+      padding: 0.35rem 0.6rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-nav a:hover,
+    .project-nav a[aria-current="page"] {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .project-pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-pager a {
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-pager a:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .project-pager {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .project-pager a {
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <a href="index.html">← Zurück zum Portfolio</a>
-      <h1>Projekt 1: Titel des Projekts</h1>
+      <h1>Projekt 1: Kalkmörtel in der Bauchemie</h1>
+
+      <nav class="project-nav" aria-label="Projektnavigation">
+        <a href="index.html">Start</a>
+        <a href="projekt1.html" aria-current="page">Projekt 1</a>
+        <a href="projekt2.html">Projekt 2</a>
+        <a href="projekt3.html">Projekt 3</a>
+      </nav>
     </header>
   </div>
    <section class="materials-section">
@@ -973,12 +1043,14 @@
     </article>
 
   </div>
+
+  <nav class="project-pager" aria-label="Projektwechsel">
+    <a href="index.html">← Zur Startseite</a>
+    <a href="projekt2.html">Projekt 2: Eisen- und Stahlherstellung →</a>
+  </nav>
 </section>
   <footer>
       <p>© 2026 Dominik K. – Chemie Portfolio</p>
     </footer>
-</div>
-    
-  
 </body>
 </html>

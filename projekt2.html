@@ -41,12 +41,51 @@ li{padding-left:.2rem;margin:.35rem 0}
 .back{display:inline-block;margin-top:2.5rem;padding:.65rem 1rem;border:1px solid rgba(212,181,140,.4);border-radius:999px}
 footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:.85rem}
 @media(max-width:600px){.container{width:min(100% - 32px,920px);padding-top:2rem}.panel{padding:1rem}}
+
+/* Projekt-Navigation */
+.project-nav{
+  display:flex;flex-wrap:wrap;gap:.35rem .75rem;
+  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);
+}
+.project-nav a{
+  padding:.35rem .55rem;border:1px solid transparent;border-radius:999px;
+  color:var(--text-muted);font-size:.7rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.project-nav a:hover,.project-nav a[aria-current="page"]{
+  color:var(--accent-light);border-color:rgba(212,181,140,.38);
+  background:rgba(212,181,140,.06);
+}
+.project-pager{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  gap:.6rem 1rem;margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--border);
+}
+.project-pager a{
+  display:inline-block;padding:.6rem .9rem;
+  border:1px solid var(--border);border-radius:999px;
+  color:var(--accent-light);font-size:.85rem;text-decoration:none;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.project-pager a:hover{
+  color:#fff;border-color:rgba(212,181,140,.5);background:rgba(212,181,140,.07);
+}
+@media(max-width:600px){
+  .project-pager{flex-direction:column;align-items:stretch}
+  .project-pager a{text-align:center}
+}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
   <a href="index.html">← Zurück zum Portfolio</a>
+  <nav class="project-nav" aria-label="Projektnavigation">
+    <a href="index.html">Start</a>
+    <a href="projekt1.html">Projekt 1</a>
+    <a href="projekt2.html" aria-current="page">Projekt 2</a>
+    <a href="projekt3.html">Projekt 3</a>
+  </nav>
 </header>
 <main>
   <span class="eyebrow">Chemie · Projekt 02</span>
@@ -108,7 +147,11 @@ footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--border);tex
 </div>
 <p class="small">Hinweis: Die Reaktionsgleichungen sind die vereinfachten Gesamtgleichungen der jeweiligen Vorgänge im Hochofen.</p>
 
-  <a class="back" href="index.html">← Alle Projekte ansehen</a>
+  <nav class="project-pager" aria-label="Projektwechsel">
+    <a href="projekt1.html">← Projekt 1: Kalkmörtel</a>
+    <a href="index.html">Startseite</a>
+    <a href="projekt3.html">Projekt 3: Metallbindung →</a>
+  </nav>
 </main>
 <footer>© 2026 Dominik K. · Chemie Portfolio</footer>
 </div>

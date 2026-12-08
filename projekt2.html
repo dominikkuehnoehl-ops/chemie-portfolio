@@ -1,140 +1,116 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projekt 2 – Chemie Portfolio</title>
-  <style>
-    :root {
-      --bg-primary: #0b0c10;
-      --bg-secondary: #15171e;
-      --text-primary: #e8e8e8;
-      --text-secondary: #a0a0a0;
-      --accent: #c5c6c7;
-      --border: #2a2d35;
-      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-main);
-      line-height: 1.6;
-      font-size: 16px;
-    }
-
-    a {
-      color: var(--text-primary);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      transition: border-color 0.2s ease;
-    }
-    a:hover { border-color: var(--accent); }
-
-    h1, h2, h3 {
-      line-height: 1.25;
-      margin-bottom: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    h1 { font-size: 2rem; }
-    h2 { font-size: 1.5rem; margin-top: 2rem; }
-    h3 { font-size: 1.2rem; margin-top: 1.5rem; }
-
-    p { margin-bottom: 1rem; color: var(--text-secondary); }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-
-    header {
-      padding: 2rem 0 1.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2rem;
-    }
-
-    header a {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      border: none;
-    }
-    header a:hover { color: var(--text-primary); }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.06) 0, transparent 50%),
-        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.05) 0, transparent 50%),
-        radial-gradient(1.5px 1.5px at 70% 30%, rgba(255,255,255,0.07) 0, transparent 50%),
-        radial-gradient(1px 1px at 80% 80%, rgba(255,255,255,0.05) 0, transparent 50%),
-        radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.04) 0, transparent 50%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .content-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-
-    footer {
-      margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      text-align: center;
-    }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.6rem; }
-      h2 { font-size: 1.3rem; }
-      .container { padding: 1.5rem 1rem 3rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vom Eisenerz über das Roheisen bis zum Stahl: Hochofenprozess, Redox-Reaktionen und Weiterverarbeitung.">
+<title>Eisen- und Stahlherstellung | Chemie Portfolio</title>
+<style>
+:root {
+  --bg-primary:#090b10; --bg-secondary:#15171e;
+  --text-primary:#f0f1f3; --text-secondary:#aeb6c2; --text-muted:#7c8592;
+  --accent:#d4b58c; --accent-light:#ecd7b8;
+  --border:rgba(255,255,255,.1);
+  --font-main:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;background:
+  radial-gradient(circle at 84% 8%,rgba(212,181,140,.13),transparent 29rem),
+  radial-gradient(circle at 7% 55%,rgba(117,142,170,.1),transparent 32rem),
+  var(--bg-primary);
+  color:var(--text-primary);font-family:var(--font-main);font-size:16px;line-height:1.75;
+}
+.container{width:min(100% - 48px,920px);margin:0 auto;padding:3rem 0 6rem}
+header{padding-bottom:1.5rem;margin-bottom:3rem;border-bottom:1px solid var(--border)}
+header a,.back{color:var(--accent-light);text-decoration:none}
+header a:hover,.back:hover{color:white}
+.eyebrow{color:var(--accent-light);font-size:.72rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.06em;margin:.8rem 0 1rem}
+h2{font-size:1.65rem;letter-spacing:-.04em;margin:2.6rem 0 .8rem}
+h3{font-size:1.12rem;margin:1.5rem 0 .45rem;color:var(--accent-light)}
+p,li{color:var(--text-secondary)}
+p{margin:.65rem 0 1rem}
+ul{padding-left:1.4rem;margin:.5rem 0 1.2rem}
+li{padding-left:.2rem;margin:.35rem 0}
+.lead{font-size:1.08rem;max-width:760px}
+.panel{margin:1.3rem 0;padding:1.2rem 1.4rem;border:1px solid var(--border);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.018))}
+.equation{display:block;margin:.7rem 0;padding:.85rem 1rem;border-left:2px solid var(--accent);border-radius:0 9px 9px 0;background:rgba(212,181,140,.07);color:var(--accent-light);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1rem;overflow-wrap:anywhere}
+.small{font-size:.9rem;color:var(--text-muted)}
+.back{display:inline-block;margin-top:2.5rem;padding:.65rem 1rem;border:1px solid rgba(212,181,140,.4);border-radius:999px}
+footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:.85rem}
+@media(max-width:600px){.container{width:min(100% - 32px,920px);padding-top:2rem}.panel{padding:1rem}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html">← Zurück zum Portfolio</a>
-      <h1>Projekt 2: Titel des Projekts</h1>
-    </header>
+<div class="container">
+<header>
+  <a href="index.html">← Zurück zum Portfolio</a>
+</header>
+<main>
+  <span class="eyebrow">Chemie · Projekt 02</span>
+  <h1>Eisen- und Stahlherstellung</h1>
+  <p class="lead">Vom Eisenerz über das Roheisen bis zum Stahl: Hochofenprozess, Redox-Reaktionen und Weiterverarbeitung.</p>
+  
+<section>
+<h2>1. Zusammenhang zwischen Eisen und Stahl</h2>
+<p>Eisen (Fe) ist ein chemisches Element. Stahl ist dagegen eine Legierung, deren Hauptbestandteil Eisen ist. Er enthält außerdem Kohlenstoff und je nach Stahlsorte weitere Elemente, zum Beispiel Chrom, Nickel oder Mangan.</p>
+<p>Der Kohlenstoffgehalt ist entscheidend für die Eigenschaften: Roheisen enthält ungefähr 4–5 % Kohlenstoff und ist dadurch relativ spröde. Stahl enthält weniger als etwa 2 % Kohlenstoff und lässt sich deshalb in der Regel besser verformen und vielseitig einsetzen.</p>
+</section>
+<section>
+<h2>2. Gewinnung von Roheisen im Hochofen</h2>
+<p>Eisenerz enthält Eisen meist in Form von Eisenoxiden, zum Beispiel Hämatit (Fe₂O₃). Im Hochofen wird dem Eisenoxid der Sauerstoff entzogen. Diesen Vorgang nennt man Reduktion. Als Ausgangsstoffe dienen Eisenerz, Koks und Kalkstein. Von unten wird heiße Luft eingeblasen.</p>
+<h3>2.1 Koks liefert Wärme und bildet Kohlenstoffmonoxid</h3>
+<p>Koks besteht größtenteils aus Kohlenstoff. Bei der Verbrennung reagiert dieser mit dem Sauerstoff der eingeblasenen Luft. Dabei entsteht Kohlenstoffdioxid und Wärme:</p>
+<span class="equation">C + O₂ → CO₂</span>
+<p>Das Kohlenstoffdioxid reagiert anschließend mit weiterem Kohlenstoff zu Kohlenstoffmonoxid:</p>
+<span class="equation">CO₂ + C → 2 CO</span>
+<p>Kohlenstoffmonoxid ist das wichtigste Reduktionsmittel im Hochofen. Koks wird also sowohl als Energielieferant als auch zur Bildung des Reduktionsmittels benötigt.</p>
+<h3>2.2 Reduktion des Eisenoxids</h3>
+<p>Das Kohlenstoffmonoxid reagiert mit dem Eisenoxid. Es entzieht ihm den Sauerstoff, sodass metallisches Eisen entsteht:</p>
+<span class="equation">Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂</span>
+<p>Das Eisen nimmt im Hochofen zusätzlich Kohlenstoff auf. Bei den hohen Temperaturen schmilzt es und sammelt sich als flüssiges Roheisen im unteren Bereich.</p>
+<h3>2.3 Entfernung der Begleitstoffe</h3>
+<p>Das Erz enthält auch unerwünschte Bestandteile, zum Beispiel Siliciumdioxid (SiO₂). Kalkstein wird bei hohen Temperaturen zunächst zu Calciumoxid und Kohlenstoffdioxid zersetzt:</p>
+<span class="equation">CaCO₃ → CaO + CO₂</span>
+<p>Das Calciumoxid reagiert mit Siliciumdioxid zu Calciumsilicat:</p>
+<span class="equation">CaO + SiO₂ → CaSiO₃</span>
+<p>Zusammen mit weiteren Begleitstoffen bildet es die Schlacke. Diese ist leichter als flüssiges Roheisen und schwimmt deshalb darauf. Roheisen und Schlacke können getrennt abgelassen werden.</p>
+</section>
+<section>
+<h2>3. Die Redox-Reaktion</h2>
+<p>Bei einer Redox-Reaktion laufen Oxidation und Reduktion gleichzeitig ab. Eine Oxidation ist die Abgabe von Elektronen beziehungsweise eine Erhöhung der Oxidationszahl. Eine Reduktion ist die Aufnahme von Elektronen beziehungsweise eine Verringerung der Oxidationszahl.</p>
+<div class="panel">
+<p><strong>Am Beispiel der Eisenoxid-Reduktion:</strong></p>
+<span class="equation">Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂</span>
+<ul>
+<li>Das Eisen hat in Fe₂O₃ die Oxidationszahl +III und im elementaren Eisen die Oxidationszahl 0. Es wird reduziert.</li>
+<li>Der Kohlenstoff hat in CO die Oxidationszahl +II und in CO₂ die Oxidationszahl +IV. Er wird oxidiert.</li>
+</ul>
+<p>Das Eisenoxid gibt Sauerstoff ab, während Kohlenstoffmonoxid diesen aufnimmt. Beide Teilvorgänge finden gleichzeitig statt.</p>
+</div>
+</section>
+<section>
+<h2>4. Vom Roheisen zum Stahl</h2>
+<p>Roheisen enthält noch zu viel Kohlenstoff und weitere Begleitstoffe. Deshalb wird es im Sauerstoffkonverter weiterverarbeitet. Dabei wird reiner Sauerstoff auf das flüssige Roheisen geblasen. Der Kohlenstoff reagiert überwiegend zu Kohlenstoffmonoxid. Auch Begleitelemente wie Silicium, Mangan und Phosphor werden oxidiert und können teilweise mit der Schlacke entfernt werden.</p>
+<p>Durch diesen Vorgang, das sogenannte Frischen, sinkt der Kohlenstoffgehalt. Es entsteht Rohstahl, der anschließend je nach gewünschter Stahlsorte weiterbehandelt und gegebenenfalls mit Legierungselementen versetzt wird.</p>
+</section>
+<div class="panel">
+<h2>Das Wichtigste auf einen Blick</h2>
+<ul>
+<li>Im Hochofen wird Eisenoxid zu Eisen reduziert.</li>
+<li>Koks liefert Wärme und ermöglicht die Bildung von Kohlenstoffmonoxid.</li>
+<li>Kohlenstoffmonoxid entzieht dem Eisenoxid den Sauerstoff.</li>
+<li>Kalkstein hilft dabei, unerwünschte Begleitstoffe als Schlacke zu entfernen.</li>
+<li>Im Sauerstoffkonverter wird der Kohlenstoffgehalt des Roheisens gesenkt. So entsteht Stahl.</li>
+</ul>
+</div>
+<p class="small">Hinweis: Die Reaktionsgleichungen sind die vereinfachten Gesamtgleichungen der jeweiligen Vorgänge im Hochofen.</p>
 
-    <main class="content-card">
-      <h2>Ausgangslage / Fragestellung</h2>
-      <p>
-        Hier beschreibst du, worum es in dem Projekt geht: Welche chemische Fragestellung, welches Experiment, welche Synthese etc.
-      </p>
-
-      <h2>Durchführung</h2>
-      <p>
-        Kurze Beschreibung der Methoden, Geräte, Reaktionen, Bedingungen usw.
-      </p>
-
-      <h2>Ergebnisse</h2>
-      <p>
-        Was kam heraus? Welche Daten, Spektren, Ausbeuten, Beobachtungen?
-      </p>
-
-      <h2>Fazit & Reflexion</h2>
-      <p>
-        Was hast du gelernt? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
-      </p>
-
-      <!-- Optional: Bilder, Diagramme, Formeln einfügen -->
-    </main>
-
-    <footer>
-      <p>© 2026 Dominik K – Chemie Portfolio</p>
-    </footer>
-  </div>
+  <a class="back" href="index.html">← Alle Projekte ansehen</a>
+</main>
+<footer>© 2026 Dominik K. · Chemie Portfolio</footer>
+</div>
 </body>
 </html>
